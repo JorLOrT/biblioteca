@@ -275,5 +275,17 @@
   "error.country_not_found": "No existe un país con el código {code}.",
   "error.countries_unavailable": "El servicio de países no responde. Inténtalo de nuevo en un momento.",
   "error.token_invalid": "El token no es válido. Pide uno nuevo en /api/auth/token.",
-  "error.token_expired": "El token venció. Pide uno nuevo en /api/auth/token."
+  "error.token_expired": "El token venció. Pide uno nuevo en /api/auth/token.",
+  "loans.report": "Descargar informe",
+  "msg.report_ready": "Informe descargado: {loans} préstamos, {late} con retraso, {fines} en multas.",
+  "report.book": "Libro",
+  "report.isbn": "ISBN",
+  "report.borrower": "Lector",
+  "report.card": "Carnet",
+  "report.loan_date": "Prestado",
+  "report.due_date": "Vence",
+  "report.return_date": "Devuelto",
+  "report.days_late": "Días de retraso",
+  "report.fine": "Multa",
+  "msg.report_ready_one": "Informe descargado: 1 préstamo, {late} con retraso, {fines} en multas."
 }

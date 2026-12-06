@@ -344,6 +344,53 @@ async function removeBook(book) {
   notify(t("msg.book_deleted_title", { title: book.title }));
 }
 
+// --- Informe de préstamos (Web Worker) ----------------------------------------
+// El CSV lo arma `report-worker.js` en otro hilo: con un historial largo, la
+// página no se congela mientras tanto. Aquí solo se le mandan los datos y se
+// descarga lo que devuelve.
+
+const REPORT_WORKER = new URL("./report-worker.js", import.meta.url);
+const REPORT_COLUMNS = [
+  "report.book", "report.isbn", "report.borrower", "report.card", "report.loan_date",
+  "report.due_date", "report.return_date", "report.days_late", "report.fine",
+];
+
+/** Manda los préstamos al worker y espera su respuesta: {csv, summary}. */
+function buildReport(list) {
+  return new Promise((resolve, reject) => {
+    const worker = new Worker(REPORT_WORKER);
+    worker.addEventListener("message", (event) => {
+      resolve(event.data);
+      worker.terminate();  // un worker por informe: al terminar, se cierra
+    });
+    worker.addEventListener("error", (event) => {
+      reject(new Error(event.message || t("error.unexpected")));
+      worker.terminate();
+    });
+    // El worker no tiene el catálogo de traducciones: recibe los títulos ya traducidos.
+    worker.postMessage({ loans: list, columns: REPORT_COLUMNS.map((key) => t(key)) });
+  });
+}
+
+function download(text, filename) {
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([text], { type: "text/csv;charset=utf-8" }));
+  link.download = filename;
+  link.click();
+  // La dirección del archivo se libera cuando la descarga ya empezó.
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+}
+
+async function downloadReport() {
+  const { csv, summary } = await buildReport(loans);
+  download(csv, `informe-prestamos-${todayIso()}.csv`);
+  notify(tn("msg.report_ready", summary.loans, {
+    loans: summary.loans, late: summary.late, fines: money(summary.fines),
+  }));
+}
+
+document.getElementById("loans-report").addEventListener("click", () => runAction(downloadReport));
+
 // ===========================================================================
 //  AGREGAR O EDITAR UN LIBRO, CON OPEN LIBRARY
 //
