@@ -52,9 +52,10 @@ flask_session/
 .env.*
 !.env.example
 
-# ---- Editores e IDEs ------------------------------------------------------
+# ---- Editores, IDEs y herramientas locales, ajenas al proyecto -----------
 .vscode/
 .idea/
+.claude/
 *.swp
 *.swo
 *~

@@ -276,7 +276,8 @@ ul { margin: 0; padding: 0; list-style: none; }
 .panel-head h2 { font-size: 1rem; font-weight: 700; }
 .panel-head .btn,
 .panel-head .toggle { margin-left: auto; }
-.panel-head .toggle + .btn { margin-left: 0; }
+.panel-head .toggle + .btn,
+.panel-head .btn + .btn { margin-left: 0; }
 .panel-body { padding: 16px 20px 20px; }
 
 .count {

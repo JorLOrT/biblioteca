@@ -275,5 +275,17 @@
   "error.country_not_found": "There is no country with the code {code}.",
   "error.countries_unavailable": "The countries service is not responding. Please try again in a moment.",
   "error.token_invalid": "The token is not valid. Request a new one at /api/auth/token.",
-  "error.token_expired": "The token has expired. Request a new one at /api/auth/token."
+  "error.token_expired": "The token has expired. Request a new one at /api/auth/token.",
+  "loans.report": "Download report",
+  "msg.report_ready": "Report downloaded: {loans} loans, {late} late, {fines} in fines.",
+  "report.book": "Book",
+  "report.isbn": "ISBN",
+  "report.borrower": "Reader",
+  "report.card": "Card",
+  "report.loan_date": "Lent",
+  "report.due_date": "Due",
+  "report.return_date": "Returned",
+  "report.days_late": "Days late",
+  "report.fine": "Fine",
+  "msg.report_ready_one": "Report downloaded: 1 loan, {late} late, {fines} in fines."
 }

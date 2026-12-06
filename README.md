@@ -57,7 +57,8 @@ catálogo desde que arrancó). Debajo, tres pestañas:
 
 - **Préstamos**: los libros que están fuera, con quién los tiene, su carnet, cómo contactarlo y
   cuánto falta para que venzan; los vencidos salen primero, con su multa. *Registrar devolución*
-  confirma el libro, la persona y la multa antes de cerrarlo.
+  confirma el libro, la persona y la multa antes de cerrarlo. *Descargar informe* baja el
+  historial en un CSV que arma un Web Worker, en otro hilo, sin congelar la página.
 - **Catálogo**: cada libro con su portada, su ISBN y su estado, con búsqueda por título, autor o
   ISBN (sin distinguir mayúsculas ni tildes). Se presta, se recibe, se edita o se elimina desde
   su fila. *Agregar libro* empieza por el ISBN: en cuanto es válido, los datos llegan solos de
@@ -95,9 +96,9 @@ el servidor avisa por el WebSocket y cada navegador vuelve a pedir los datos.
 
 ## Pruebas de punta a punta, en paralelo
 
-En `e2e/` hay 22 pruebas con [Playwright](https://playwright.dev). Catorce usan la aplicación
+En `e2e/` hay 23 pruebas con [Playwright](https://playwright.dev). Quince usan la aplicación
 desde Chrome como lo haría una persona: inicio de sesión, búsqueda en el catálogo, la vista de
-países y el token Bearer que envía el navegador. Las otras ocho llaman a la API con un JWT,
+países, el token Bearer que envía el navegador y el informe del Web Worker. Las otras ocho llaman a la API con un JWT,
 sin navegador. Playwright arranca la aplicación sola, en los puertos 5055 y 5056, con una base de
 datos nueva, y la apaga al terminar.
 
@@ -190,6 +191,7 @@ principio, dos préstamos a la vez para el mismo lector no pueden salir bien los
 | **Internacionalización** | `presentation/i18n/` | Español e inglés con menú desplegable. El negocio lanza claves de error; la presentación las traduce |
 | **Validación con regex** | `business/validators.py` | 12 patrones definidos una sola vez y publicados en `/api/validation-rules` para que el navegador use los mismos |
 | **Servicio externo** | `presentation/static/js/librarian.js`<br>`presentation/static/js/core.js` | El navegador consulta Open Library por ISBN para rellenar el formulario y pide las portadas, sin pasar por Flask |
+| **Web Worker** | `presentation/static/js/report-worker.js`<br>`presentation/static/js/librarian.js` | El informe CSV de los préstamos se arma en otro hilo. La página y el worker solo se hablan con `postMessage`: ella le manda los préstamos y él devuelve el CSV y un resumen |
 | **Servicio externo por capas** | `data_access/country_gateway.py`<br>`business/country_service.py`<br>`presentation/country_controller.py` | Países e idiomas de countries.dev. Esta vez la consulta la hace el servidor: el negocio valida la región y el código, la pasarela habla HTTP con caché de 24 h, y si el servicio no responde el usuario recibe un `503` traducido |
 | **Chat en tiempo real** | `presentation/chat_socket.py`<br>`business/chat_service.py` | WebSocket en `/ws/chat`, privado entre cada lector y la biblioteca. La identidad es la cuenta de la sesión. El servidor envía los mensajes y los cambios sin que nadie los pida |
 
@@ -312,5 +314,5 @@ App-N-Capas/
     ├── json_input.py           #   Lee el JSON del cliente sin fiarse de su forma
     ├── error_handlers.py       #   Clave de error → HTTP + idioma
     ├── templates/              #   base · login · librarian · reader · countries (+ _chat, _search y _confirm)
-    └── static/                 #   styles.css · js/core · chat · login · librarian · reader · countries
+    └── static/                 #   styles.css · js/core · chat · login · librarian · reader · countries · report-worker
 ```

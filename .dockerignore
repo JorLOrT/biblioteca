@@ -39,3 +39,8 @@ capturas/
 
 # Pruebas de punta a punta con Playwright: no forman parte de la imagen
 e2e/
+
+# Carpetas de editores y herramientas locales, ajenas a la aplicación
+.vscode/
+.idea/
+.claude/

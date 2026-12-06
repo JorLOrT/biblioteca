@@ -32,6 +32,8 @@
     <section class="panel" id="loans" role="tabpanel" aria-labelledby="tab-loans">
       <div class="panel-head">
         <h2>{{ t('loans.active') }}</h2>
+        {# El informe CSV lo arma un Web Worker, en otro hilo (librarian.js). #}
+        <button type="button" class="btn secondary" id="loans-report">{{ t('loans.report') }}</button>
         <button type="button" class="btn primary" id="new-loan">{{ t('loans.new') }}</button>
       </div>
       <ul class="loan-list" id="loan-list"></ul>
